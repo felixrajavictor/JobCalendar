@@ -1,6 +1,6 @@
 <widget xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="mendix.jobcalendar.JobCalendar" pluginWidget="true" needsEntityContext="true" offlineCapable="true" supportedPlatform="Web" xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
 <name>Job Calendar</name>
-<description>My widget description</description>
+<description>Configurable calendar/scheduling widget with day, week and month views, per-event colors, drag &amp; drop, resize and search.</description>
 <icon/>
 <properties>
 <propertyGroup caption="Data source">
