@@ -1,0 +1,148 @@
+<widget xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="mendix.jobcalendar.JobCalendar" pluginWidget="true" needsEntityContext="true" offlineCapable="true" supportedPlatform="Web" xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+<name>Job Calendar</name>
+<description>My widget description</description>
+<icon/>
+<properties>
+<propertyGroup caption="Data source">
+<property key="dataSource" type="datasource" isList="true" required="true">
+<caption>Data source</caption>
+<description>Data source for calendar events</description>
+</property>
+<property key="titleAttribute" type="attribute" dataSource="dataSource" required="true">
+<caption>Title</caption>
+<description>Event title</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+<property key="startDateAttribute" type="attribute" dataSource="dataSource" required="true">
+<caption>Start date</caption>
+<description>Event start date and time</description>
+<attributeTypes>
+<attributeType name="DateTime"/>
+</attributeTypes>
+</property>
+<property key="endDateAttribute" type="attribute" dataSource="dataSource" required="true">
+<caption>End date</caption>
+<description>Event end date and time</description>
+<attributeTypes>
+<attributeType name="DateTime"/>
+</attributeTypes>
+</property>
+<property key="colorAttribute" type="attribute" dataSource="dataSource">
+<caption>Color</caption>
+<description>Event color (optional - hex color code)</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+<property key="BorderColorAttribute" type="attribute" dataSource="dataSource">
+<caption>Border Color</caption>
+<description>Event border color (optional - hex color code)</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+</propertyGroup>
+<propertyGroup caption="Additional Attributes">
+<property key="attribute1" type="attribute" dataSource="dataSource" required="false">
+<caption>Attribute 1</caption>
+<description>First additional attribute to display</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+<property key="attribute2" type="attribute" dataSource="dataSource" required="false">
+<caption>Attribute 2</caption>
+<description>Second additional attribute to display</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+<property key="attribute3" type="attribute" dataSource="dataSource" required="false">
+<caption>Attribute 3</caption>
+<description>Third additional attribute to display</description>
+<attributeTypes>
+<attributeType name="String"/>
+</attributeTypes>
+</property>
+
+<property key="attrib1Disp" type="string">
+	<caption>Attribute 1 Display Name</caption>
+	<description>Enter the Attribute 1 Display Name</description>
+</property>
+<property key="attrib2Disp" type="string">
+	<caption>Attribute 2 Display Name</caption>
+	<description>Enter the Attribute 2 Display Name</description>
+</property>
+<property key="attrib3Disp" type="string">
+	<caption>Attribute 3 Display Name</caption>
+	<description>Enter the Attribute 3 Display Name</description>
+</property>
+
+</propertyGroup>
+<!--  Display Options  -->
+<propertyGroup caption="Display">
+<property key="defaultView" type="enumeration" defaultValue="week">
+<caption>Default view</caption>
+<description>Initial calendar view</description>
+<enumerationValues>
+<enumerationValue key="day">Day</enumerationValue>
+<enumerationValue key="week">Week</enumerationValue>
+<enumerationValue key="month">Month</enumerationValue>
+</enumerationValues>
+</property>
+<property key="workdaysfilter" type="boolean" defaultValue="false">
+<caption>Workdays Filter</caption>
+<description>Need for Workdays Filter</description>
+</property>
+<property key="workdaystoggle" type="boolean" defaultValue="true">
+<caption>Show Week Days Only</caption>
+<description>Select the default</description>
+</property>
+<property key="enableSearch" type="boolean" defaultValue="true">
+<caption>Enable search</caption>
+<description>Show search box</description>
+</property>
+<property key="enableResize" type="boolean" defaultValue="false">
+<caption>Enable Resize</caption>
+<description>Show Resize button</description>
+</property>
+<property key="enableDragAndDrop" type="boolean" defaultValue="false">
+<caption>Enable Drag And Drop</caption>
+<description>Allow users to drag and drop events to another date/time</description>
+</property>
+<property key="showWorkingDaysOnly" type="boolean" defaultValue="false">
+<caption>Show working days only by default</caption>
+<description>Show Monday to Friday only in week view</description>
+</property>
+    <property key="showDateRange" type="boolean" defaultValue="true">
+        <caption>Show Date Range</caption>
+        <description>Display the current date range in the toolbar</description>
+    </property>
+</propertyGroup>
+<!--  Events  -->
+<propertyGroup caption="Events">
+<property key="onEventClick" type="action" required="true" dataSource="dataSource">
+<caption>On event click</caption>
+<description>Action when event is clicked</description>
+</property>
+<property key="onEventDrop" type="action" dataSource="dataSource">
+<caption>On event drop</caption>
+<description>Triggered when an event is dragged to a new date/time</description>
+<actionVariables>
+<actionVariable key="NewStartDate" type="DateTime" caption="New Start Date"/>
+<actionVariable key="NewEndDate" type="DateTime" caption="New End Date"/>
+</actionVariables>
+</property>
+<property key="onEventResize" type="action" dataSource="dataSource">
+<caption>On event resize</caption>
+<description>Triggered when an event duration is changed by resizing</description>
+<actionVariables>
+<actionVariable key="NewStartDate" type="DateTime" caption="New Start Date"/>
+<actionVariable key="NewEndDate" type="DateTime" caption="New End Date"/>
+</actionVariables>
+</property>
+</propertyGroup>
+</properties>
+</widget>
